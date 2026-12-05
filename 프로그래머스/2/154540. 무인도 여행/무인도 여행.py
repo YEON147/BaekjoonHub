@@ -1,29 +1,29 @@
 def solution(maps):
-    answer = []
+    ans = []
     N, M = len(maps), len(maps[0])
-    visited = [[0]*M for _ in range(N)]
-    D = [[0,1], [1,0], [0,-1], [-1,0]] #우하좌상
-    stack = []
+    D = [[0,1], [1,0], [0,-1], [-1,0]]  #우하좌상
+    maps = list(map(list, maps))
+    
     for i in range(N):
         for j in range(M):
-            if maps[i][j].isdigit() and not visited[i][j]:
-                stack.append([i, j])
-                visited[i][j] = 1
+            if maps[i][j].isdigit():
                 total = int(maps[i][j])
+                stack = [(i, j)]
+                maps[i][j] = 'X'
                 
                 while stack:
                     x, y = stack.pop()
                     for dx, dy in D:
-                        nx, ny = x + dx, y + dy
-                        if nx<0 or ny <0 or nx>=N or ny >=M:
+                        nx, ny = x+dx, y+dy
+                        
+                        if nx < 0 or nx >= N or ny < 0 or ny >= M:
                             continue
-                        if visited[nx][ny] or maps[nx][ny] == "X":
+                        if maps[nx][ny] == 'X':
                             continue
-                        stack.append([nx, ny])
-                        visited[nx][ny] = 1
+                            
                         total += int(maps[nx][ny])
-                answer.append(total)
-    # for l in visited:
-    #     print(l)
-
-    return sorted(answer) if answer else [-1]
+                        stack.append((nx,ny))
+                        maps[nx][ny] = 'X'
+                        
+                ans.append(total)
+    return sorted(ans) if ans else [-1]
