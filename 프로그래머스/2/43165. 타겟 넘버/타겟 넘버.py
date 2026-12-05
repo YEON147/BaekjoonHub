@@ -1,13 +1,14 @@
 def solution(numbers, target):
-    ans = 0
-    def dfs(n, total):
-        nonlocal ans
-        if n == len(numbers):
-            if total == target:
-                ans += 1
+    answer = 0
+    def dfs(idx, total):
+        nonlocal answer
+        if idx == len(numbers):
+            if target == total:
+                answer += 1
             return
-        dfs(n+1, total+numbers[n])
-        dfs(n+1, total-numbers[n])
-
+        
+        dfs(idx+1, total+numbers[idx])
+        dfs(idx+1, total-numbers[idx])
+        
     dfs(0, 0)
-    return ans
+    return answer
